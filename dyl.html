@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Pod Booking with PayNow</title>
+<style>
+    body {
+        font-family: "Inter", sans-serif;
+        background: #f4f6f9;
+        margin: 0;
+        padding: 0;
+        color: #2b2b2b;
+    }
+    header {
+        background: #1f2937;
+        color: white;
+        padding: 22px 30px;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        text-align: center;
+    }
+    .container {
+        width: 92%;
+        max-width: 900px;
+        margin: auto;
+        padding: 30px 0;
+        position: relative;
+    }
+    .card {
+        background: #ffffff;
+        padding: 28px;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        margin-bottom: 28px;
+        border: 1px solid #e5e7eb;
+    }
+    label {
+        display: block;
+        margin-top: 15px;
+        font-weight: 600;
+        font-size: 15px;
+        color: #374151;
+    }
+    input, select, button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 6px;
+        border-radius: 8px;
+        border: 1px solid #cfd5e1;
+        font-size: 15px;
+        background: #fafbfc;
+    }
+    .submit-btn {
+        width: 100%;
+        padding: 15px;
+        background: #2563eb;
+        border: none;
+        color: white;
+        font-size: 18px;
+        font-weight: 600;
+        border-radius: 10px;
+        cursor: pointer;
+        margin-top: 25px;
+    }
+    .submit-btn:hover { background: #1d4ed8; }
+    .reset-btn {
+        width: 100%;
+        padding: 12px;
+        background: #dc2626;
+        border: none;
+        color: white;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 10px;
+        cursor: pointer;
+        margin-top: 15px;
+    }
+    .reset-btn:hover { background: #b91c1c; }
+    .price-box {
+        font-size: 16px;
+        background: #eef2ff;
+        padding: 14px;
+        border-radius: 10px;
+        margin-top: 18px;
+        border: 1px solid #c7d2fe;
+        font-weight: 600;
+        color: #3730a3;
+        text-align: center;
+    }
+    .rules-card { border-left: 6px solid #2563eb; }
+    .rules-title {
+        font-size: 22px;
+        font-weight: 700;
+        color: #1f2937;
+        margin-bottom: 15px;
+    }
+    .rules-list {
+        list-style: none;
+        padding-left: 0;
+        font-size: 15px;
+        line-height: 1.7;
+        color: #374151;
+    }
+    .rules-list li::before {
+        content: "•";
+        color: #2563eb;
+        font-weight: bold;
+        margin-right: 10px;
+    }
+    /* Popup */
+    .popup-bg {
+        display: none;
+        position: fixed;
+        top:0; left:0; width:100%; height:100%;
+        background: rgba(0,0,0,0.6);
+        justify-content: center;
+        align-items: center;
+        z-index: 10;
+    }
+    .popup {
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        max-width: 400px;
+        text-align: center;
+    }
+    .popup input { margin-top: 12px; }
+    .popup button { margin-top: 15px; }
+</style>
+</head>
+<body>
+
+<header>Privacy Pod Booking System</header>
+
+<div class="container">
+    <div class="card">
+        <h2>GOOD VIBES ONLY 😌</h2>
+
+        <label>Select Date</label>
+        <input type="date" id="date">
+
+        <label>No. of Pax (Max 4 people)</label>
+        <input type="number" id="pax" min="1" max="4" placeholder="Enter number of people (1 - 4)">
+
+        <label>Time Slot (10:00 AM - 7:00 PM)</label>
+        <select id="timeslot">
+            <option value="10:00">10:00 - 11:00 AM</option>
+            <option value="11:00">11:00 - 12:00 PM</option>
+            <option value="12:00">12:00 - 1:00 PM</option>
+            <option value="13:00">1:00 - 2:00 PM</option>
+            <option value="14:00">2:00 - 3:00 PM</option>
+            <option value="15:00">3:00 - 4:00 PM</option>
+            <option value="16:00">4:00 - 5:00 PM</option>
+            <option value="17:00">5:00 - 6:00 PM</option>
+            <option value="18:00">6:00 - 7:00 PM</option>
+        </select>
+
+        <div class="price-box" id="priceBox">💲 Price: $0.00</div>
+
+        <button class="submit-btn" id="payBtn">Pay & Confirm Booking</button>
+        <button class="reset-btn" id="resetBtn">Reset All Bookings (Admin)</button>
+    </div>
+
+    <div class="card rules-card">
+        <h2 class="rules-title">House Rules 🚫✨</h2>
+        <ul class="rules-list">
+            <li>No inappropriate behaviour of any kind</li>
+            <li>No making out</li>
+            <li>No sexual activity</li>
+            <li>No parties</li>
+            <li>No vandalism or damaging property</li>
+            <li>No loud music or noise</li>
+            <li>Privacy Pod is monitored 24/7 by CCTV for safety</li>
+            <li>Be respectful & keep the space clean</li>
+            <li>You may bring your own snacks but you must clean up after yourself</li>
+            <li>For any admin issues, email 26002456@myrp.edu.sg</li>
+            <li>Management reserves the right to reject any booking</li>
+        </ul>
+    </div>
+</div>
+
+<!-- Popup for PayNow -->
+<div class="popup-bg" id="popupBg">
+    <div class="popup">
+        <h3>PayNow Payment</h3>
+        <p>Pay <span id="payAmount"></span> to <strong>8717 8384</strong></p>
+        <p>Enter your PayNow Reference Number:</p>
+        <input type="text" id="payRef" placeholder="Reference Number">
+        <button id="confirmPayment">I Paid</button>
+    </div>
+</div>
+
+<script>
+const priceBox = document.getElementById("priceBox");
+const paxInput = document.getElementById("pax");
+const dateInput = document.getElementById("date");
+const timeSlotSelect = document.getElementById("timeslot");
+const payBtn = document.getElementById("payBtn");
+const popupBg = document.getElementById("popupBg");
+const payAmountSpan = document.getElementById("payAmount");
+const payRefInput = document.getElementById("payRef");
+
+let currentBooking = {}; // store temporary booking info
+
+// Bookings stored per date
+function getBookings() { return JSON.parse(localStorage.getItem("bookings")) || {}; }
+function saveBookings(data) { localStorage.setItem("bookings", JSON.stringify(data)); }
+
+// Price update
+function updatePrice() {
+    const pax = parseInt(paxInput.value, 10) || 0;
+    priceBox.textContent = pax>0 ? `💲 Price: $${(pax*2).toFixed(2)} (1 hour)` : "💲 Price: $0.00";
+}
+paxInput.addEventListener("input", updatePrice);
+
+// Update available slots per date
+function updateSlots() {
+    const date = dateInput.value;
+    const bookings = getBookings();
+    for (let option of timeSlotSelect.options){
+        option.disabled=false;
+        option.textContent = option.textContent.replace(" (Booked)","");
+    }
+    if(!date || !bookings[date]) return;
+    for (let option of timeSlotSelect.options){
+        if(bookings[date].includes(option.value)){
+            option.disabled = true;
+            option.textContent += " (Booked)";
+        }
+    }
+}
+dateInput.addEventListener("change", updateSlots);
+
+// Pay & Confirm Booking
+payBtn.addEventListener("click", ()=>{
+    const pax = parseInt(paxInput.value,10);
+    const date = dateInput.value;
+    const timeslot = timeSlotSelect.value;
+
+    if(!date || !pax || !timeslot){ alert("Fill all fields."); return; }
+    if(pax>4){ alert("Max 4 people."); return; }
+    if(pax<1){ alert("Min 1 person."); return; }
+
+    const bookings = getBookings();
+    if(!bookings[date]) bookings[date]=[];
+    if(bookings[date].includes(timeslot)){ alert("Slot already booked."); return; }
+
+    currentBooking = { pax, date, timeslot }; // store info
+    payAmountSpan.textContent = `$${(pax*2).toFixed(2)}`;
+    payRefInput.value="";
+    popupBg.style.display="flex";
+});
+
+// Confirm Payment
+document.getElementById("confirmPayment").addEventListener("click", ()=>{
+    const ref = payRefInput.value.trim();
+    if(!ref){ alert("Enter PayNow reference number."); return; }
+    const { pax, date, timeslot } = currentBooking;
+
+    const bookings = getBookings();
+    if(!bookings[date]) bookings[date]=[];
+    bookings[date].push(timeslot);
+    saveBookings(bookings);
+
+    alert(`Booking Confirmed!
+Date: ${date}
+Pax: ${pax}
+Time Slot: ${timeslot}
+Duration: 1 hour
+Total Paid: $${(pax*2).toFixed(2)}
+PayNow Ref: ${ref}`);
+
+    popupBg.style.display="none";
+    updateSlots();
+});
+
+// Admin reset
+document.getElementById("resetBtn").addEventListener("click", ()=>{
+    const pwd = prompt("Enter admin password to reset bookings:");
+    if(pwd==="admin123"){ localStorage.removeItem("bookings"); alert("All bookings reset."); updateSlots(); }
+    else alert("Wrong password.");
+});
+</script>
+</body>
+</html>
+
+
+
